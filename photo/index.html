@@ -1,377 +1,459 @@
-<!doctype html>
-<html lang="zh-CN">
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf8">
-<meta name="color-scheme" content="light">
-<title>雾与灯 · 2026</title>
-<meta name="description" content="雾与灯 — 2026 年度影集">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script>document.documentElement.className = "js";</script>
-<style>
-  :root {
-    --paper: #fbfaf8;
-    --ink: #222220;
-    --pad-y: clamp(28px, 8vh, 112px);
-    --pad-x: clamp(18px, 8vw, 176px);
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    overflow: hidden;
-    -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  #book {
-    height: 100vh;
-    height: 100dvh;
-    overflow-y: scroll;
-    overscroll-behavior: contain;
-    scroll-snap-type: y mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    outline: none;
-  }
-  #book::-webkit-scrollbar { display: none; }
+  <meta charset="UTF-8">
 
-  .plate {
-    height: 100vh;
-    height: 100dvh;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding:
-      max(var(--pad-y), env(safe-area-inset-top, 0px))
-      max(var(--pad-x), env(safe-area-inset-right, 0px))
-      max(var(--pad-y), env(safe-area-inset-bottom, 0px))
-      max(var(--pad-x), env(safe-area-inset-left, 0px));
-  }
-  .plate img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-  }
-  .js .plate img {
-    opacity: 0;
-    transform: scale(.988);
-    transition:
-      opacity .9s cubic-bezier(.25, .1, .25, 1),
-      transform 1.6s cubic-bezier(.16, 1, .3, 1);
-    will-change: opacity, transform;
-  }
-  .js .plate img.in {
-    opacity: 1;
-    transform: none;
-  }
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
 
-  .meter {
-    position: fixed;
-    left: 50%;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    width: 88px;
-    height: 1px;
-    transform: translateX(-50%);
-    background: rgba(34, 34, 32, .12);
-    pointer-events: none;
-    z-index: 5;
-  }
-  .meter i {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: rgba(34, 34, 32, .58);
-    transition: width .28s ease-out;
-  }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Jiawen Li">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content=".album-stack { margin: 0 auto; } .album-stack .album-plate { margin: 0; padding: clamp(2.25rem, 7vh, 5rem) 0; display: flex; align-items: center; justify-content: center; min-height: 80vh; } .album-s">
+<meta property="og:type" content="website">
+<meta property="og:title" content="照片墙 v1.0">
+<meta property="og:url" content="https://ducklingli.github.io/photo/index.html">
+<meta property="og:site_name" content="Jiawen Li">
+<meta property="og:description" content=".album-stack { margin: 0 auto; } .album-stack .album-plate { margin: 0; padding: clamp(2.25rem, 7vh, 5rem) 0; display: flex; align-items: center; justify-content: center; min-height: 80vh; } .album-s">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/01.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/02.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/03.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/04.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/05.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/06.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/07.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/08.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/09.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/10.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/11.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/12.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/13.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/14.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/15.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/16.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/17.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/18.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/19.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/20.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/21.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/22.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/23.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/24.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/25.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/26.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/27.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/28.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/29.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/30.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/31.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/32.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/33.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/34.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/35.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/36.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/37.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/38.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/39.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/40.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/41.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/42.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/43.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/44.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/45.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/46.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/47.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/48.jpg">
+<meta property="og:image" content="https://ducklingli.github.io/photo/assets/49.jpg">
+<meta property="article:published_time" content="2026-02-28T06:02:27.000Z">
+<meta property="article:modified_time" content="2026-12-20T05:06:10.051Z">
+<meta property="article:author" content="Jiawen Li">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ducklingli.github.io/photo/assets/01.jpg">
+  
+  
+  
+  <title>照片墙 v1.0 - Jiawen Li</title>
 
-  @media (prefers-reduced-motion: reduce) {
-    .js .plate img { transition: opacity .25s linear; transform: none; }
-    .meter i { transition: none; }
-  }
-  @media print {
-    body { overflow: visible; }
-    #book { height: auto; overflow: visible; }
-    .plate { height: 100vh; page-break-after: always; }
-    .js .plate img { opacity: 1; transform: none; }
-    .meter { display: none; }
-  }
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
-  .back {
-    position: fixed;
-    top: calc(16px + env(safe-area-inset-top, 0px));
-    left: calc(16px + env(safe-area-inset-left, 0px));
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ink);
-    opacity: .24;
-    text-decoration: none;
-    z-index: 6;
-    border-radius: 50%;
-    transition: opacity .35s ease, background-color .35s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .back:hover { opacity: .78; background: rgba(34, 34, 32, .05); }
-  .back:focus-visible { opacity: .9; outline: 1.5px solid rgba(34, 34, 32, .45); outline-offset: 2px; }
-  @media (hover: none) { .back { opacity: .38; } }
-  @media print { .back { display: none; } }
-</style>
-</head>
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"ducklingli.github.io","root":"/","version":"1.9.8","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
 <body>
-<a class="back" href="../" aria-label="返回主页">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-</a>
+  
 
-<h1 class="sr-only">雾与灯 · 2026 年度影集</h1>
-<main id="book" tabindex="-1">
-    <section class="plate"><img src="assets/01.jpg" width="2048" height="1153" alt="" decoding="async" fetchpriority="high"></section>
-    <section class="plate"><img src="assets/02.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/03.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/04.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/05.jpg" width="1358" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/06.jpg" width="2048" height="1358" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/07.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/08.jpg" width="2048" height="1358" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/09.jpg" width="2048" height="1362" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/10.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/11.jpg" width="1654" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/12.jpg" width="1366" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/13.jpg" width="1537" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/14.jpg" width="1367" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/15.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/16.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/17.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/18.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/19.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/20.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/21.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/22.jpg" width="1781" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/23.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/24.jpg" width="2048" height="1436" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/25.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/26.jpg" width="2048" height="1430" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/27.jpg" width="2048" height="1431" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/28.jpg" width="2048" height="1534" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/29.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/30.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/31.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/32.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/33.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/34.jpg" width="1366" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/35.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/36.jpg" width="1536" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/37.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/38.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/39.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/40.jpg" width="2048" height="1449" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/41.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/42.jpg" width="1366" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/43.jpg" width="1365" height="2048" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/44.jpg" width="1772" height="1772" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/45.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/46.jpg" width="2048" height="1365" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/47.jpg" width="2048" height="1181" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/48.jpg" width="1519" height="1013" alt="" loading="lazy" decoding="async"></section>
-    <section class="plate"><img src="assets/49.jpg" width="1366" height="2048" alt="" loading="lazy" decoding="async"></section>
-</main>
-<div class="meter" aria-hidden="true"><i></i></div>
-<script>
-(function () {
-  var book = document.getElementById("book");
-  var plates = Array.prototype.slice.call(document.querySelectorAll(".plate"));
-  var imgs = plates.map(function (p) { return p.querySelector("img"); });
-  var bar = document.querySelector(".meter i");
-  var N = plates.length;
-  var current = 0;
-  var ticking = false;
-  var lastKeyNav = 0;
+  <header>
+    
 
-  function slideTop(i) {
-    return plates[i].offsetTop - plates[0].offsetTop;
-  }
+<div class="header-inner" style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Jiawen Li</strong>
+    </a>
 
-  function reveal(img) {
-    if (img.classList.contains("in")) return;
-    if (img.complete && img.naturalWidth > 0) {
-      img.classList.add("in");
-    } else {
-      img.addEventListener("load", function () { img.classList.add("in"); }, { once: true });
-      img.addEventListener("error", function () { img.classList.add("in"); }, { once: true });
-    }
-  }
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
 
-  imgs.forEach(reveal);
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/photo/" target="_self">
+                <i class="iconfont icon-images"></i>
+                <span>photo</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
 
-  function prefetchAround(i) {
-    for (var k = Math.max(0, i); k <= Math.min(N - 1, i + 3); k++) {
-      var img = imgs[k];
-      if (img.loading === "lazy") {
-        img.loading = "eager";
-      }
-    }
-  }
+  
 
-  function paintMeter(top) {
-    var h = book.clientHeight || 1;
-    if (typeof top !== "number") top = book.scrollTop;
-    var max = (N - 1) * h;
-    var p = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
-    bar.style.width = (p * 100).toFixed(3) + "%";
-  }
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">欢迎来到照片墙</span>
+          
+        </div>
 
-  function remember(i) {
-    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
-  }
+        
+      </div>
 
-  function snapTo(i, instant) {
-    i = Math.max(0, Math.min(N - 1, i));
-    var target = slideTop(i);
-    current = i;
-    prefetchAround(i);
-    paintMeter(target);
-    remember(i);
-    if (instant) {
-      book.scrollTop = target;
-    } else {
-      book.scrollTo({ top: target, behavior: "smooth" });
-    }
-  }
+      
+    </div>
+  </div>
+</div>
 
-  book.addEventListener("scroll", function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var h = book.clientHeight || 1;
-      var top = book.scrollTop;
-      var i = Math.min(N - 1, Math.max(0, Math.round(top / h)));
-      if (i !== current) {
-        current = i;
-        prefetchAround(i);
-        remember(i);
-      }
-      paintMeter(top);
-    });
-  }, { passive: true });
+</div>
 
-  window.addEventListener("keydown", function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    var nav = 0;
-    switch (e.key) {
-      case "ArrowRight":
-      case "ArrowDown":
-      case "PageDown":
-      case " ":
-      case "Spacebar":
-        nav = e.shiftKey ? -1 : 1;
-        break;
-      case "ArrowLeft":
-      case "ArrowUp":
-      case "PageUp":
-        nav = -1;
-        break;
-      case "Home":
-        e.preventDefault();
-        snapTo(0);
-        return;
-      case "End":
-        e.preventDefault();
-        snapTo(N - 1);
-        return;
-      default:
-        return;
-    }
-    e.preventDefault();
-    var now = Date.now();
-    if (e.repeat && now - lastKeyNav < 260) return;
-    lastKeyNav = now;
-    snapTo(current + nav);
-  });
+  </header>
 
-  book.addEventListener("click", function (e) {
-    var rect = book.getBoundingClientRect();
-    var x = e.clientX - rect.left;
-    snapTo(x < rect.width * 0.22 ? current - 1 : current + 1);
-  });
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          >
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
 
-  var tx = 0, ty = 0, tt = 0;
-  book.addEventListener("touchstart", function (e) {
-    tx = e.changedTouches[0].clientX;
-    ty = e.changedTouches[0].clientY;
-    tt = Date.now();
-  }, { passive: true });
-  book.addEventListener("touchend", function (e) {
-    var dx = e.changedTouches[0].clientX - tx;
-    var dy = e.changedTouches[0].clientY - ty;
-    var dt = Date.now() - tt;
-    if (dt < 600 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      snapTo(current + (dx < 0 ? 1 : -1));
-    }
-  }, { passive: true });
+<article class="page-content">
+  <style>
+.album-stack { margin: 0 auto; }
+.album-stack .album-plate { margin: 0; padding: clamp(2.25rem, 7vh, 5rem) 0; display: flex; align-items: center; justify-content: center; min-height: 80vh; }
+.album-stack .album-plate:first-child { min-height: auto; padding: 1rem 0 3rem; }
+.album-stack .album-plate:last-child { padding-bottom: 1rem; }
+.album-stack .album-plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.08); }
+@media (max-width: 767px) {
+  .album-stack .album-plate { min-height: 72vh; padding: 2rem 0; }
+  .album-stack .album-plate img { max-height: 68vh; }
+  .album-stack .album-plate:first-child { min-height: auto; padding: .25rem 0 2rem; }
+  .album-stack .album-plate:last-child { padding-bottom: .5rem; }
+}
+</style>
 
-  var lastWheel = 0;
-  book.addEventListener("wheel", function (e) {
-    if (e.ctrlKey) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 24) {
-      var now = Date.now();
-      if (now - lastWheel > 480) {
-        lastWheel = now;
-        e.preventDefault();
-        snapTo(current + (e.deltaX > 0 ? 1 : -1));
-      }
-    }
-  }, { passive: false });
+<div class="album-stack">
+<figure class="album-plate"><img src="assets/01.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1153" alt="" loading="eager" fetchpriority="high" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/02.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/03.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/04.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/05.jpg" srcset="/img/loading.gif" lazyload width="1358" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/06.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1358" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/07.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/08.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1358" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/09.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1362" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/10.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/11.jpg" srcset="/img/loading.gif" lazyload width="1654" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/12.jpg" srcset="/img/loading.gif" lazyload width="1366" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/13.jpg" srcset="/img/loading.gif" lazyload width="1537" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/14.jpg" srcset="/img/loading.gif" lazyload width="1367" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/15.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/16.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/17.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/18.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/19.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/20.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/21.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/22.jpg" srcset="/img/loading.gif" lazyload width="1781" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/23.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/24.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1436" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/25.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/26.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1430" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/27.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1431" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/28.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1534" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/29.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/30.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/31.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/32.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/33.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/34.jpg" srcset="/img/loading.gif" lazyload width="1366" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/35.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/36.jpg" srcset="/img/loading.gif" lazyload width="1536" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/37.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/38.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/39.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/40.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1449" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/41.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/42.jpg" srcset="/img/loading.gif" lazyload width="1366" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/43.jpg" srcset="/img/loading.gif" lazyload width="1365" height="2048" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/44.jpg" srcset="/img/loading.gif" lazyload width="1772" height="1772" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/45.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/46.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1365" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/47.jpg" srcset="/img/loading.gif" lazyload width="2048" height="1181" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/48.jpg" srcset="/img/loading.gif" lazyload width="1519" height="1013" alt="" loading="lazy" decoding="async"></figure>
+<figure class="album-plate"><img src="assets/49.jpg" srcset="/img/loading.gif" lazyload width="1366" height="2048" alt="" loading="lazy" decoding="async"></figure>
+</div>
 
-  var resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      book.scrollTop = slideTop(current);
-      paintMeter(book.scrollTop);
-    }, 120);
-  });
 
-  window.addEventListener("hashchange", function () {
-    var n = parseInt((location.hash || "").replace("#", ""), 10);
-    if (n >= 1 && n <= N && n - 1 !== current) snapTo(n - 1);
-  });
+  
 
-  var start = parseInt((location.hash || "").replace("#", ""), 10);
-  if (start >= 1 && start <= N) {
-    current = start - 1;
-    prefetchAround(current);
-    book.scrollTop = slideTop(current);
-    paintMeter(book.scrollTop);
-  } else {
-    current = 0;
-    prefetchAround(0);
-    paintMeter(0);
-  }
-})();
-</script>
+</article>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
 </body>
 </html>
